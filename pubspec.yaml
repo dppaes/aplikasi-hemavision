@@ -1,0 +1,45 @@
+name: app_all_dan_hem
+description: Aplikasi Mobile Klasifikasi Citra Mikroskopis Sel Darah (ALL vs HEM) Menggunakan MobileNetV3-Large dan ShuffleNetV2 berbasis On-Device TensorFlow Lite.
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Mengambil citra dari kamera mikroskop atau galeri perangkat
+  image_picker: ^1.1.2
+
+  # Menjalankan model TensorFlow Lite (.tflite) secara lokal (on-device)
+  tflite_flutter: ^0.12.1
+
+  # Manipulasi piksel untuk pre-processing (Bilinear Resize, CLAHE, Normalisasi)
+  image: ^4.2.0
+
+  # Ikon Material dan tipografi Inter sesuai desain Google Stitch
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Daftarkan file model TFLite Float16 CLAHE, label kelas, dan logo splash screen di dalam folder assets
+  assets:
+    - assets/MobileNetV3_Large_ALL_HEM_CLAHE_float16.tflite
+    - assets/ShuffleNetV2_ALL_HEM_CLAHE_float16.tflite
+    - assets/models/labels.txt
+    - assets/mean_std_clahe.json
+    - assets/images/splash_logo.png
+    - assets/images/welcome_icon.png
+    - assets/images/cell_sample_01.png
+    - assets/images/hem_result_icon.png
+    - assets/images/hemavision_logo.png
+
+
